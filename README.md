@@ -1,5 +1,7 @@
 # Zou · Research Intelligence
 
+**Language / 语言:** English | [中文](README.zh.md)
+
 > An Agentic RAG full-stack application — upload documents and get AI-powered, cited, streaming answers via a 4-node LangGraph pipeline.
 
 ![Tech Stack](https://img.shields.io/badge/FastAPI-0.135-009688?style=flat-square&logo=fastapi)
