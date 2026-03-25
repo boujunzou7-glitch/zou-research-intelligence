@@ -36,5 +36,5 @@ Thumbs.db
 *.log
 nohup.out
 
-# Preview screenshots
-页面预览/
+# Preview screenshots folder excluded (images committed directly to docs/)
+

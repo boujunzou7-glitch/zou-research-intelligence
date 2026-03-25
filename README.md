@@ -11,6 +11,14 @@
 
 ---
 
+## Preview
+
+| Home | Chat + Thinking Panel |
+|------|-----------------------|
+| ![Home](docs/preview-home.png) | ![Chat](docs/preview-chat.png) |
+
+---
+
 ## Features
 
 - **4-Node Agent Pipeline** — Planner → Retriever → Analyst → Writer, orchestrated with LangGraph

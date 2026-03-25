@@ -11,6 +11,14 @@
 
 ---
 
+## 页面预览
+
+| 首页 | 对话 + 思考过程面板 |
+|------|---------------------|
+| ![首页](docs/preview-home.png) | ![对话](docs/preview-chat.png) |
+
+---
+
 ## 功能亮点
 
 - **4 节点 Agent 流水线** — Planner → Retriever → Analyst → Writer，由 LangGraph 编排
