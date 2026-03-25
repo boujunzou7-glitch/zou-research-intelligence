@@ -1,0 +1,19 @@
+fastapi==0.135.2
+uvicorn==0.42.0
+python-multipart==0.0.22
+python-dotenv
+
+# LangChain ecosystem
+langchain
+langgraph
+langchain-groq
+langchain-community
+langchain-text-splitters
+
+# Vector store & embeddings
+faiss-cpu
+sentence-transformers
+
+# Document parsers
+pypdf
+python-docx
