@@ -1,4 +1,4 @@
-# Zou · Research Intelligence
+# Agent Research Intelligence
 
 **Language / 语言:** English | [中文](README.zh.md)
 
