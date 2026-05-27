@@ -183,6 +183,16 @@ html,body{
 }
 .upload-text{font-size:12.5px;font-weight:500;color:var(--mist)}
 .upload-hint{font-size:10.5px;color:var(--fog);margin-top:3px;font-family:'JetBrains Mono',monospace}
+.upload-options{
+  display:flex;flex-direction:column;gap:8px;margin-top:10px;
+  padding:10px;border:1px solid var(--rim);border-radius:var(--r-sm);background:var(--bg-surface);
+}
+.upload-select{
+  width:100%;height:32px;border:1px solid var(--rim-2);border-radius:8px;
+  background:var(--bg-main);color:var(--mist);font-size:12px;padding:0 9px;
+}
+.primary-row{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--fog)}
+.primary-row input{accent-color:var(--sky)}
 
 /* Doc status */
 .doc-status{
@@ -218,6 +228,15 @@ html,body{
 .doc-type{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;background:var(--bg-glass)}
 .doc-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mist)}
 .doc-chunks{font-size:9.5px;font-family:'JetBrains Mono',monospace;color:var(--fog);white-space:nowrap;background:var(--bg-glass);padding:2px 6px;border-radius:4px}
+.doc-meta{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.doc-badge{font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--fog);background:var(--bg-glass);padding:2px 5px;border-radius:4px}
+.doc-badge.primary{color:var(--mint);background:var(--mint-glow)}
+.doc-action{
+  width:22px;height:22px;border:1px solid var(--rim);border-radius:6px;
+  background:var(--bg-glass);color:var(--fog);font-size:11px;cursor:pointer;
+}
+.doc-action:hover{border-color:var(--sky);color:var(--sky)}
+.doc-action.delete:hover{border-color:#EF4444;color:#EF4444;background:rgba(239,68,68,.08)}
 
 /* ── MAIN ───────────────────────────────────────────────────── */
 .main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;background:var(--bg-main);transition:background .3s}
@@ -288,6 +307,29 @@ html,body{
   cursor:pointer;transition:all .2s;font-weight:400;
 }
 .chip:hover{border-color:var(--sky);color:var(--sky);background:var(--sky-soft);transform:translateY(-1px)}
+
+.mode-switch{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;margin:16px 0 18px;
+}
+.mode-btn{
+  border:1px solid var(--rim-2);background:var(--bg-surface);
+  color:var(--mist);border-radius:var(--r-sm);padding:9px 10px;
+  font-size:12px;line-height:1.2;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:all .2s;min-height:36px;
+}
+.mode-btn:hover{border-color:var(--sky);color:var(--sky);background:var(--sky-soft)}
+.mode-btn.active{
+  border-color:var(--sky);color:var(--sky);
+  background:var(--sky-soft);box-shadow:0 0 0 3px var(--sky-glow);
+}
+.mode-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 9px;border-radius:100px;border:1px solid var(--rim-2);
+  color:var(--sky);background:var(--sky-soft);
+  font-size:10px;font-family:'JetBrains Mono',monospace;
+}
 
 /* ── USER MESSAGE ───────────────────────────────────────────── */
 .msg{display:flex;flex-direction:column;gap:10px;animation:msg-in .3s ease both}
@@ -437,6 +479,45 @@ html,body{
   50%{box-shadow:0 0 0 6px rgba(225,29,72,0)}
 }
 
+/* Attach image button */
+.attach-btn{
+  width:36px;height:36px;border-radius:10px;border:1.5px solid var(--rim-2);
+  background:transparent;color:var(--fog);cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;position:relative;
+}
+.attach-btn:hover{border-color:var(--amber);color:var(--amber);background:rgba(217,119,6,.08)}
+.attach-btn svg{width:15px;height:15px}
+.attach-btn.has-imgs{border-color:var(--amber);color:var(--amber);background:rgba(217,119,6,.08)}
+
+/* Image preview strip (above input-wrap) */
+.img-preview-strip{
+  display:none;flex-wrap:wrap;gap:7px;
+  padding:10px 14px 0;
+}
+.img-preview{
+  position:relative;width:64px;height:64px;border-radius:var(--r-sm);
+  overflow:hidden;border:1.5px solid var(--rim-2);flex-shrink:0;
+  background:var(--bg-glass);
+}
+.img-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.img-remove{
+  position:absolute;top:2px;right:2px;width:16px;height:16px;
+  border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;
+  font-size:10px;line-height:16px;text-align:center;cursor:pointer;
+  padding:0;display:flex;align-items:center;justify-content:center;
+}
+.img-remove:hover{background:var(--rose)}
+
+/* Images in user bubble */
+.user-images{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.user-img-thumb{
+  width:120px;height:90px;border-radius:var(--r-sm);object-fit:cover;
+  border:1px solid rgba(255,255,255,.25);cursor:pointer;
+  transition:transform .15s;
+}
+.user-img-thumb:hover{transform:scale(1.03)}
+
 .input-meta{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:9px}
 .input-hint{font-size:10.5px;color:var(--ghost);font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
 .input-hint kbd{display:inline-block;padding:1px 5px;background:var(--bg-glass);border:1px solid var(--rim-2);border-radius:4px;font-size:9px;color:var(--fog)}
@@ -489,6 +570,41 @@ html,body{
   white-space:pre-wrap;word-break:break-word;
 }
 
+/* ── EXPORT TOOLBAR ─────────────────────────────────────────── */
+.export-bar{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.export-label{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--ghost);letter-spacing:.06em;text-transform:uppercase;margin-right:2px}
+.export-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:100px;border:1px solid var(--rim-2);
+  background:var(--bg-glass);color:var(--fog);
+  font-size:11px;font-family:'JetBrains Mono',monospace;
+  cursor:pointer;transition:all .2s;
+}
+.export-btn:hover{border-color:var(--mint);color:var(--mint);background:var(--mint-glow)}
+
+/* ── EDITED DOC PANEL ────────────────────────────────────────── */
+.edited-doc-panel{
+  margin-top:10px;border:1px solid rgba(5,150,105,.3);border-radius:var(--r);
+  background:var(--bg-surface);overflow:hidden;
+  transition:background .3s,border-color .3s;
+}
+.edited-doc-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:1px solid var(--rim);
+  background:var(--mint-glow);
+}
+.edited-doc-title{display:flex;align-items:center;gap:7px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--mint)}
+.edited-doc-badge{font-size:9px;padding:2px 7px;border-radius:100px;background:rgba(5,150,105,.15);color:var(--mint);border:1px solid rgba(5,150,105,.3)}
+.edited-doc-actions{display:flex;gap:5px}
+.edited-doc-content{
+  padding:16px 18px;max-height:400px;overflow-y:auto;
+  font-size:12.5px;line-height:1.8;color:var(--chalk);
+  white-space:pre-wrap;word-break:break-word;
+  font-family:'JetBrains Mono',monospace;
+}
+.edited-doc-content::-webkit-scrollbar{width:3px}
+.edited-doc-content::-webkit-scrollbar-thumb{background:var(--rim-2);border-radius:3px}
+
 /* ── SOURCES ────────────────────────────────────────────────── */
 .sources{
   display:flex;flex-wrap:wrap;gap:6px;
@@ -508,6 +624,280 @@ html,body{
   font-size:9px;font-family:'JetBrains Mono',monospace;
   color:var(--ghost);letter-spacing:.06em;text-transform:uppercase;
   margin-bottom:4px;
+}
+
+/* Job Assistant light refresh */
+:root,
+[data-theme="dark"]{
+  --bg-page:#F7FAFC;
+  --bg-sidebar:#FFFFFF;
+  --bg-surface:#FFFFFF;
+  --bg-glass:#F3F7FB;
+  --bg-input:#FFFFFF;
+  --bg-topbar:rgba(255,255,255,0.88);
+  --bg-main:#F7FAFC;
+  --bg-steps:#FFFFFF;
+  --bg-bubble:#FFFFFF;
+  --bg-pre:#F4F8FC;
+  --rim:#E5EDF5;
+  --rim-2:#D5E1EC;
+  --rim-3:#B3C3D4;
+  --sky:#2F80ED;
+  --sky-2:#1769D6;
+  --sky-glow:rgba(47,128,237,0.16);
+  --sky-soft:#EAF3FF;
+  --ice:#0B4EB3;
+  --mint:#12A87A;
+  --mint-glow:#E9FAF4;
+  --amber:#D97706;
+  --rose:#E5486D;
+  --chalk:#172033;
+  --mist:#4A5B70;
+  --fog:#74859A;
+  --ghost:#A2B0C1;
+  --brand-grad:linear-gradient(90deg,#1769D6 0%,#12A87A 100%);
+  --title-grad:linear-gradient(135deg,#172033 20%,#1769D6 74%,#12A87A 100%);
+  --r:10px;
+  --r-sm:8px;
+  --r-xs:6px;
+}
+
+body{
+  background:
+    linear-gradient(180deg,#FDFEFF 0%,#F7FAFC 42%,#F4F8FC 100%);
+}
+.aurora{display:none}
+.layout{
+  background:
+    linear-gradient(90deg,rgba(47,128,237,0.04),transparent 28%),
+    linear-gradient(180deg,rgba(18,168,122,0.035),transparent 34%);
+}
+.sidebar{
+  width:304px;min-width:304px;
+  border-right:1px solid #E3ECF5;
+  box-shadow:14px 0 38px rgba(37,69,105,0.06);
+}
+.sidebar-top{
+  padding:22px 20px 18px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FBFE 100%);
+}
+.logo{margin-bottom:18px}
+.logo-mark{
+  border-radius:9px;
+  background:#1769D6;
+  box-shadow:0 10px 22px rgba(47,128,237,0.18);
+}
+.logo-name{
+  font-family:'Syne',system-ui,sans-serif;
+  font-size:18px;letter-spacing:0;
+}
+.logo-badge{
+  color:#7B8B9F;letter-spacing:.08em;
+}
+.upload-zone{
+  border:1px solid #D9E6F2;
+  background:#F8FBFE;
+  border-radius:10px;
+  padding:16px 14px;
+}
+.upload-zone:hover,.upload-zone.dragover{
+  border-color:#2F80ED;
+  background:#F0F7FF;
+  box-shadow:0 12px 30px rgba(47,128,237,0.10);
+}
+.upload-zone::before{display:none}
+.upload-icon{
+  background:#FFFFFF;border-color:#DDE8F3;
+  border-radius:9px;
+}
+.upload-text{font-weight:650;color:#23324A}
+.upload-hint{color:#7B8B9F;letter-spacing:0}
+.upload-options{background:#FFFFFF;border-color:#E3ECF5}
+.upload-select{background:#F8FBFE;border-color:#DDE8F3;color:#23324A}
+.doc-status{
+  border:1px solid #E2ECF5;
+  border-radius:9px;
+}
+.doc-status.no-docs{background:#F8FBFE}
+.doc-status.has-docs{background:#E9FAF4;border-color:#CBEFE2}
+.mode-switch{
+  grid-template-columns:1fr 1fr;
+  gap:8px;margin:14px 0 16px;
+}
+.mode-btn{
+  border-color:#DDE8F3;
+  background:#FFFFFF;
+  color:#4A5B70;
+  border-radius:9px;
+  min-height:38px;
+  font-weight:650;
+  box-shadow:0 1px 2px rgba(31,54,78,0.04);
+}
+.mode-btn:hover{
+  transform:translateY(-1px);
+  border-color:#9EC8FA;
+  background:#F4F9FF;
+}
+.mode-btn.active{
+  background:#EAF3FF;
+  border-color:#2F80ED;
+  color:#0B4EB3;
+  box-shadow:0 8px 20px rgba(47,128,237,0.12);
+}
+.doc-item{
+  border-color:#E3ECF5;
+  border-radius:9px;
+  box-shadow:0 1px 2px rgba(31,54,78,0.03);
+}
+.main{background:transparent}
+.topbar{
+  height:64px;
+  border-bottom:1px solid rgba(213,225,236,0.86);
+  background:rgba(255,255,255,0.78);
+  backdrop-filter:blur(18px);
+}
+.topbar-pipe span{color:#74859A}
+.pipe-sep{color:#B3C3D4!important}
+.mode-pill{
+  border-color:#CBE0F8;
+  color:#0B4EB3;
+  background:#EAF3FF;
+  font-weight:650;
+}
+.theme-btn,.clear-btn{
+  border-color:#DDE8F3;background:#FFFFFF;
+  box-shadow:0 1px 2px rgba(31,54,78,0.05);
+}
+.theme-btn{display:none}
+.clear-btn{
+  border-radius:9px;color:#4A5B70;
+  padding:8px 12px;
+}
+.messages{
+  padding:34px 42px 24px;
+  gap:24px;
+}
+.welcome{
+  max-width:720px;
+  padding:8px 0 24px;
+}
+.welcome-glyph{
+  width:58px;height:58px;
+  border-radius:14px;
+  background:#FFFFFF;
+  border:1px solid #DDE8F3;
+  box-shadow:0 14px 30px rgba(47,128,237,0.12);
+}
+.welcome h1{
+  font-size:34px;line-height:1.15;
+  letter-spacing:0;
+  margin-bottom:12px;
+}
+.welcome p{
+  max-width:560px;
+  font-size:15px;
+  color:#5A6A80;
+  line-height:1.8;
+}
+.chips{gap:10px;max-width:680px;margin:0 auto}
+.chip{
+  border-radius:9px;
+  padding:10px 14px;
+  border-color:#DDE8F3;
+  background:#FFFFFF;
+  color:#3E5068;
+  box-shadow:0 5px 16px rgba(31,54,78,0.05);
+}
+.chip:hover{
+  color:#0B4EB3;
+  border-color:#9EC8FA;
+  background:#F4F9FF;
+  box-shadow:0 10px 24px rgba(47,128,237,0.10);
+}
+.msg.user .msg-bubble{
+  background:#1769D6;
+  border-radius:16px 6px 16px 16px;
+  box-shadow:0 10px 24px rgba(47,128,237,0.18);
+}
+.msg.assistant .msg-inner{max-width:900px}
+.steps,.thinking-panel,.msg-bubble,.edited-doc-panel{
+  border-color:#E3ECF5;
+  box-shadow:0 8px 28px rgba(31,54,78,0.06);
+}
+.steps{
+  padding:14px 18px;
+  background:rgba(255,255,255,0.92);
+}
+.step-dot{
+  background:#FFFFFF;
+  border-color:#D5E1EC;
+}
+.step-label,.step-badge{letter-spacing:.03em}
+.msg.assistant .msg-bubble{
+  background:#FFFFFF;
+  border:1px solid #E3ECF5;
+  border-radius:14px;
+}
+.thinking-toggle{
+  border-radius:0;
+}
+.thinking-badge{
+  border-color:#CBE0F8;
+  background:#EAF3FF;
+}
+.input-area{
+  padding:18px 42px 24px;
+  background:linear-gradient(180deg,rgba(247,250,252,0),#F7FAFC 38%);
+}
+.input-shell{
+  max-width:920px;
+  border:1px solid #DDE8F3;
+  border-radius:14px;
+  background:#FFFFFF;
+  box-shadow:0 18px 48px rgba(31,54,78,0.12);
+}
+.input-wrap{padding:8px 9px 8px 18px}
+textarea{
+  color:#172033;
+  font-size:14px;
+}
+textarea::placeholder{color:#91A1B4}
+.attach-btn,.mic-btn{
+  border-color:#DDE8F3;
+  background:#F8FBFE;
+  border-radius:9px;
+}
+.send-btn{
+  border-radius:10px;
+  background:#1769D6;
+  box-shadow:0 10px 22px rgba(47,128,237,0.18);
+}
+.send-btn:hover{
+  background:#0B4EB3;
+  box-shadow:0 12px 26px rgba(47,128,237,0.24);
+}
+.input-meta{margin-top:10px}
+.input-hint{color:#8A9AAF;letter-spacing:0}
+.export-btn{
+  border-radius:8px;
+  background:#F8FBFE;
+}
+.source-pill{
+  border-radius:8px;
+  background:#F8FBFE;
+}
+
+@media (max-width: 860px){
+  .layout{flex-direction:column}
+  .sidebar{
+    width:100%;min-width:0;height:auto;max-height:285px;
+    border-right:none;border-bottom:1px solid #E3ECF5;
+  }
+  .sidebar-body{display:none}
+  .messages{padding:24px 18px}
+  .input-area{padding:14px 18px 18px}
+  .welcome h1{font-size:28px}
+  .topbar-pipe{display:none}
 }
 </style>
 </head>
@@ -530,7 +920,7 @@ html,body{
           </svg>
         </div>
         <div>
-          <div class="logo-name">Zou</div>
+          <div class="logo-name">OfferPilot</div>
           <div class="logo-badge">RESEARCH · INTELLIGENCE</div>
         </div>
       </a>
@@ -619,8 +1009,20 @@ html,body{
 
     <div class="input-area">
       <div class="input-shell">
+        <!-- 图片预览条 -->
+        <div class="img-preview-strip" id="imgPreviewStrip"></div>
+
         <div class="input-wrap">
           <textarea id="queryInput" rows="1" placeholder="输入问题，开始研究..."></textarea>
+          <!-- 附图按钮 -->
+          <button class="attach-btn" id="attachBtn" onclick="document.getElementById('imgFileInput').click()" title="附加图片">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </button>
+          <input type="file" id="imgFileInput" accept="image/*" multiple style="display:none"/>
           <button class="mic-btn" id="micBtn" onclick="toggleVoice()" title="语音输入">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
@@ -637,7 +1039,7 @@ html,body{
           </button>
         </div>
         <div class="input-meta">
-          <span class="input-hint"><kbd>Enter</kbd> 发送 &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> 换行</span>
+          <span class="input-hint"><kbd>Enter</kbd> 发送 &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> 换行 &nbsp;·&nbsp; 可粘贴图片</span>
         </div>
       </div>
     </div>
@@ -646,31 +1048,182 @@ html,body{
 </div>
 
 <script>
-const API = 'http://localhost:8000/api';
+const API = `${window.location.origin}/api`;
 let isStreaming = false;
 const uploadedDocs = [];
+let currentMode = localStorage.getItem('job-assistant-mode') || 'resume';
 const conversationHistory = [];  // 多轮对话历史
 let msgCounter = 0;              // 每条消息唯一 ID
+let pendingImages = [];          // 待发送图片 [{name, dataUrl}]
 
-const STEP_META = {
-  planner:   { icon: '◈', label: 'PLANNER'  },
-  retriever: { icon: '⌖', label: 'RETRIEVER'},
-  analyst:   { icon: '◎', label: 'ANALYST'  },
-  writer:    { icon: '◐', label: 'WRITER'   },
+// 所有可能的节点元数据（步骤动态添加，无需预构建）
+const MODE_CONFIG = {
+  resume: {
+    label: '简历诊断',
+    placeholder: '上传简历后，问我优势方向、岗位匹配、简历改写或面试追问...',
+    chips: [
+      '分析这份简历适合投哪些 AI 产品岗位',
+      '指出我的简历最需要改的 5 个问题',
+      '把这段项目经历改得更像产品经理简历',
+      '基于我的简历生成 10 个面试追问'
+    ]
+  },
+  interview: {
+    label: '面试训练',
+    placeholder: '输入目标岗位或公司，开始 AI 产品/产品经理模拟面试...',
+    chips: [
+      '开始一场 AI 产品经理模拟面试',
+      '整理大厂 AI 产品经理高频面试题',
+      '请追问我的 RAG 项目经历',
+      '帮我优化这道产品设计题的回答'
+    ]
+  },
+  exam: {
+    label: '国央企笔试',
+    placeholder: '问行测知识点、科技岗笔试题、资料分析或错题解析...',
+    chips: [
+      '讲解国央企科技岗行测备考重点',
+      '资料分析增长率题怎么快速做',
+      '出 5 道判断推理练习题',
+      '帮我制定 14 天国央企笔试计划'
+    ]
+  },
+  general: {
+    label: '求职知识库',
+    placeholder: '检索你的求职资料、面经、JD、笔记，并生成结构化答案...',
+    chips: [
+      '总结已上传资料的核心内容',
+      '帮我整理一份求职准备清单',
+      '根据资料生成复习提纲',
+      '把这份资料改成面试速记卡片'
+    ]
+  }
+};
+
+function setMode(mode) {
+  currentMode = MODE_CONFIG[mode] ? mode : 'resume';
+  localStorage.setItem('job-assistant-mode', currentMode);
+  const config = MODE_CONFIG[currentMode];
+  const taEl = document.getElementById('queryInput');
+  const pill = document.getElementById('modePill');
+  if (taEl) taEl.placeholder = config.placeholder;
+  if (pill) pill.textContent = config.label;
+  const typeSelect = document.getElementById('docTypeSelect');
+  const primaryCheck = document.getElementById('primaryResumeCheck');
+  if (typeSelect && !typeSelect.dataset.touched) {
+    typeSelect.value = mode === 'exam' ? 'exam' : mode === 'interview' ? 'interview' : mode === 'resume' ? 'resume' : 'general';
+  }
+  if (primaryCheck) primaryCheck.disabled = typeSelect && typeSelect.value !== 'resume';
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === currentMode);
+  });
+  const chips = document.querySelector('.chips');
+  if (chips) {
+    chips.innerHTML = config.chips
+      .map(text => `<div class="chip" onclick="useChip(this)">${escHtml(text)}</div>`)
+      .join('');
+  }
+}
+
+function initJobAssistantUi() {
+  const title = document.querySelector('.welcome h1');
+  const desc = document.querySelector('.welcome p');
+  const chips = document.querySelector('.chips');
+  const topTitle = document.querySelector('.topbar-title');
+  const logoBadge = document.querySelector('.logo-badge');
+  const uploadZone = document.getElementById('uploadZone');
+  const uploadText = document.querySelector('.upload-text');
+  const uploadHint = document.querySelector('.upload-hint');
+  const docStatusText = document.getElementById('docStatusText');
+  const docSectionLabel = document.getElementById('docSectionLabel');
+  const docStatus = document.getElementById('docStatus');
+
+  if (title) title.textContent = '找工作助手';
+  if (desc) desc.textContent = '上传简历、面经或国央企笔试资料，让 Agent 帮你做简历诊断、模拟面试和行测学习规划。';
+  if (topTitle) topTitle.innerHTML = '<span class="mode-pill" id="modePill"></span>';
+  if (logoBadge) logoBadge.textContent = 'JOB · ASSISTANT';
+  if (uploadZone) {
+    uploadZone.innerHTML = `
+      <input type="file" id="fileInput" accept=".txt,.pdf,.md,.docx" multiple/>
+      <div class="upload-zone-inner">
+        <div class="upload-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FA3C4" stroke-width="2" stroke-linecap="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <div class="upload-text">上传简历 / 面经 / 笔试资料</div>
+        <div class="upload-hint">.txt · .pdf · .md · .docx</div>
+      </div>
+    `;
+    if (!document.getElementById('uploadOptions')) {
+      uploadZone.insertAdjacentHTML('afterend', `
+        <div class="upload-options" id="uploadOptions">
+          <select class="upload-select" id="docTypeSelect" title="资料类型">
+            <option value="resume">简历</option>
+            <option value="jd">岗位 JD</option>
+            <option value="interview">面经 / 面试题</option>
+            <option value="exam">国央企笔试</option>
+            <option value="general">其他资料</option>
+            <option value="auto">自动识别</option>
+          </select>
+          <label class="primary-row">
+            <input type="checkbox" id="primaryResumeCheck" checked>
+            <span>作为主简历</span>
+          </label>
+        </div>
+      `);
+    }
+  }
+  if (uploadText) uploadText.textContent = '上传简历 / 面经 / 笔试资料';
+  if (uploadHint) uploadHint.textContent = '.txt · .pdf · .md · .docx';
+  if (docStatusText) docStatusText.textContent = '暂无资料 · 可直接提问';
+  if (docSectionLabel) docSectionLabel.textContent = '求职资料库';
+  if (docStatus && !document.getElementById('modeSwitchSide')) {
+    docStatus.insertAdjacentHTML('afterend', `
+      <div class="mode-switch" id="modeSwitchSide">
+        <button class="mode-btn" data-mode="resume" onclick="setMode('resume')">简历诊断</button>
+        <button class="mode-btn" data-mode="interview" onclick="setMode('interview')">面试训练</button>
+        <button class="mode-btn" data-mode="exam" onclick="setMode('exam')">国央企笔试</button>
+        <button class="mode-btn" data-mode="general" onclick="setMode('general')">知识库</button>
+      </div>
+    `);
+  }
+  if (chips && !document.getElementById('modeSwitch')) {
+    chips.insertAdjacentHTML('beforebegin', `
+      <div class="mode-switch" id="modeSwitch">
+        <button class="mode-btn" data-mode="resume" onclick="setMode('resume')">简历诊断</button>
+        <button class="mode-btn" data-mode="interview" onclick="setMode('interview')">面试训练</button>
+        <button class="mode-btn" data-mode="exam" onclick="setMode('exam')">国央企笔试</button>
+        <button class="mode-btn" data-mode="general" onclick="setMode('general')">求职知识库</button>
+      </div>
+    `);
+  }
+  setMode(currentMode);
+}
+
+const ALL_STEP_META = {
+  planner:       { icon: '◈', label: 'PLANNER'   },
+  retriever:     { icon: '⌖', label: 'RETRIEVER' },
+  image_analyst: { icon: '◉', label: 'IMG-ANLST' },
+  analyst:       { icon: '◎', label: 'ANALYST'   },
+  writer:        { icon: '◐', label: 'WRITER'    },
+  editor:        { icon: '✎', label: 'EDITOR'    },
 };
 
 // ── THEME ──────────────────────────────────────────────────────
 function toggleTheme() {
   const html = document.documentElement;
-  const isDark = html.getAttribute('data-theme') === 'dark';
-  const next = isDark ? 'light' : 'dark';
-  html.setAttribute('data-theme', next);
-  localStorage.setItem('arc-theme', next);
+  html.setAttribute('data-theme', 'light');
+  localStorage.setItem('arc-theme', 'light');
 }
 (function initTheme() {
-  const saved = localStorage.getItem('arc-theme');
-  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  document.documentElement.setAttribute('data-theme', 'light');
+  localStorage.setItem('arc-theme', 'light');
 })();
+initJobAssistantUi();
+document.title = '找工作助手 · OfferPilot';
 
 // ── AUTO-RESIZE ────────────────────────────────────────────────
 const ta = document.getElementById('queryInput');
@@ -682,12 +1235,75 @@ ta.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
 });
 
-// ── FILE UPLOAD ────────────────────────────────────────────────
+// ── FILE UPLOAD (knowledge docs) ───────────────────────────────
 const zone = document.getElementById('uploadZone');
 zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
 zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
 zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); uploadFiles(e.dataTransfer.files); });
 document.getElementById('fileInput').addEventListener('change', e => uploadFiles(e.target.files));
+document.getElementById('docTypeSelect')?.addEventListener('change', e => {
+  e.target.dataset.touched = '1';
+  const primary = document.getElementById('primaryResumeCheck');
+  if (primary) {
+    primary.disabled = e.target.value !== 'resume';
+    if (e.target.value !== 'resume') primary.checked = false;
+  }
+});
+
+// ── IMAGE ATTACH ────────────────────────────────────────────────
+document.getElementById('imgFileInput').addEventListener('change', e => {
+  handleImageFiles(e.target.files);
+  e.target.value = '';
+});
+
+// Paste image from clipboard
+document.addEventListener('paste', e => {
+  const items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+  for (const item of items) {
+    if (item.type.startsWith('image/')) {
+      handleImageFiles([item.getAsFile()]);
+    }
+  }
+});
+
+function handleImageFiles(files) {
+  for (const f of files) {
+    if (!f || !f.type.startsWith('image/')) continue;
+    if (f.size > 5 * 1024 * 1024) { alert(`图片 ${f.name} 超过 5MB 限制`); continue; }
+    if (pendingImages.length >= 4) { alert('最多同时发送 4 张图片'); break; }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      pendingImages.push({ name: f.name, dataUrl: ev.target.result });
+      renderImagePreviews();
+    };
+    reader.readAsDataURL(f);
+  }
+}
+
+function renderImagePreviews() {
+  const strip = document.getElementById('imgPreviewStrip');
+  const btn   = document.getElementById('attachBtn');
+  if (pendingImages.length === 0) {
+    strip.style.display = 'none';
+    strip.innerHTML = '';
+    btn.classList.remove('has-imgs');
+    return;
+  }
+  strip.style.display = 'flex';
+  btn.classList.add('has-imgs');
+  strip.innerHTML = pendingImages.map((img, i) => `
+    <div class="img-preview">
+      <img src="${img.dataUrl}" alt="${escHtml(img.name)}">
+      <button class="img-remove" onclick="removeImage(${i})" title="移除">×</button>
+    </div>
+  `).join('');
+}
+
+function removeImage(i) {
+  pendingImages.splice(i, 1);
+  renderImagePreviews();
+}
 
 async function uploadFiles(files) { for (const f of files) await uploadOne(f); }
 
@@ -700,13 +1316,18 @@ async function uploadOne(file) {
   fill.style.width = '25%';
   const fd = new FormData();
   fd.append('file', file);
+  const typeSelect = document.getElementById('docTypeSelect');
+  const primaryCheck = document.getElementById('primaryResumeCheck');
+  const docType = typeSelect?.value || 'general';
+  fd.append('doc_type', docType);
+  fd.append('is_primary_resume', docType === 'resume' && primaryCheck?.checked ? 'true' : 'false');
   try {
     fill.style.width = '60%';
     const res  = await fetch(`${API}/upload`, { method:'POST', body:fd });
     fill.style.width = '100%';
     const data = await res.json();
     if (res.ok) {
-      uploadedDocs.push({ name: file.name, chunks: data.chunks });
+      upsertDoc(data.doc || { filename: file.name, name: file.name, chunks: data.chunks, chunk_count: data.chunks, doc_type: docType });
       renderDocList();
       updateDocStatus(true);
       msg.textContent = `✓ ${file.name} · ${data.chunks} chunks`;
@@ -719,6 +1340,28 @@ async function uploadOne(file) {
   setTimeout(() => { prog.style.display = 'none'; fill.style.width = '0'; }, 2800);
 }
 
+function normalizeDoc(doc) {
+  return {
+    name: doc.filename || doc.name,
+    filename: doc.filename || doc.name,
+    chunks: doc.chunk_count || doc.chunks || '-',
+    doc_type: doc.doc_type || 'general',
+    is_primary_resume: !!doc.is_primary_resume,
+  };
+}
+
+function upsertDoc(doc) {
+  const normalized = normalizeDoc(doc);
+  const idx = uploadedDocs.findIndex(d => d.filename === normalized.filename || d.name === normalized.filename);
+  if (idx >= 0) uploadedDocs[idx] = normalized;
+  else uploadedDocs.unshift(normalized);
+  if (normalized.is_primary_resume) {
+    uploadedDocs.forEach(d => {
+      if (d.filename !== normalized.filename) d.is_primary_resume = false;
+    });
+  }
+}
+
 function fileIcon(name) {
   if (name.endsWith('.pdf'))  return '📕';
   if (name.endsWith('.md'))   return '📝';
@@ -726,15 +1369,62 @@ function fileIcon(name) {
   return '📄';
 }
 
+function docTypeLabel(type) {
+  return {
+    resume: '简历',
+    jd: 'JD',
+    interview: '面经',
+    exam: '笔试',
+    general: '资料'
+  }[type] || '资料';
+}
+
+function urlName(name) {
+  return encodeURIComponent(name).replace(/'/g, '%27');
+}
+
 function renderDocList() {
-  document.getElementById('docSectionLabel').style.display = 'block';
+  document.getElementById('docSectionLabel').style.display = uploadedDocs.length ? 'block' : 'none';
   document.getElementById('docList').innerHTML = uploadedDocs.map(d => `
     <div class="doc-item">
-      <div class="doc-type">${fileIcon(d.name)}</div>
-      <span class="doc-name" title="${d.name}">${d.name}</span>
-      <span class="doc-chunks">${d.chunks}</span>
+      <div class="doc-type">${fileIcon(d.filename || d.name)}</div>
+      <span class="doc-name" title="${escHtml(d.filename || d.name)}">${escHtml(d.filename || d.name)}</span>
+      <div class="doc-meta">
+        <span class="doc-badge">${docTypeLabel(d.doc_type)}</span>
+        ${d.is_primary_resume ? '<span class="doc-badge primary">主</span>' : ''}
+        <span class="doc-chunks">${d.chunks || d.chunk_count || '-'}</span>
+        ${d.doc_type === 'resume' && !d.is_primary_resume ? `<button class="doc-action" onclick="setPrimaryDoc('${urlName(d.filename || d.name)}')" title="设为主简历">主</button>` : ''}
+        <button class="doc-action delete" onclick="deleteDoc('${urlName(d.filename || d.name)}')" title="删除">×</button>
+      </div>
     </div>
   `).join('');
+}
+
+async function setPrimaryDoc(encodedName) {
+  try {
+    const res = await fetch(`${API}/docs/${encodedName}/primary`, { method: 'POST' });
+    const data = await res.json();
+    if (!res.ok) { alert(data.detail || '设置失败'); return; }
+    upsertDoc(data.doc);
+    renderDocList();
+    updateDocStatus(uploadedDocs.length > 0);
+  } catch(e) {
+    alert('设置失败: ' + e.message);
+  }
+}
+
+async function deleteDoc(encodedName) {
+  if (!confirm('删除这份资料？会同步重建本地向量索引。')) return;
+  try {
+    const res = await fetch(`${API}/docs/${encodedName}`, { method: 'DELETE' });
+    const data = await res.json();
+    if (!res.ok) { alert(data.detail || '删除失败'); return; }
+    uploadedDocs.splice(0, uploadedDocs.length, ...(data.documents || []).map(normalizeDoc));
+    renderDocList();
+    updateDocStatus(uploadedDocs.length > 0);
+  } catch(e) {
+    alert('删除失败: ' + e.message);
+  }
 }
 
 function updateDocStatus(has) {
@@ -746,42 +1436,60 @@ function updateDocStatus(has) {
 }
 
 // ── CHAT ──────────────────────────────────────────────────────
+function updateJobDocStatus(has) {
+  const el = document.getElementById('docStatus');
+  el.className = 'doc-status ' + (has ? 'has-docs' : 'no-docs');
+  const primary = uploadedDocs.find(d => d.is_primary_resume);
+  document.getElementById('docStatusText').textContent = has
+    ? `${uploadedDocs.length} 个资料已载入${primary ? ' · 主简历已设' : ''}`
+    : '暂无资料 · 可直接提问';
+}
+updateDocStatus = updateJobDocStatus;
+
 function sendMessage() {
   const q = ta.value.trim();
-  if (!q || isStreaming) return;
+  if ((!q && pendingImages.length === 0) || isStreaming) return;
+  const query  = q || '请描述这张图片的内容';
+  const images = pendingImages.map(i => i.dataUrl);
   ta.value = ''; ta.style.height = 'auto';
-  doChat(q);
+  pendingImages = [];
+  renderImagePreviews();
+  doChat(query, images);
 }
 function useChip(el) { ta.value = el.textContent; sendMessage(); }
 function clearChat() { location.reload(); }
 
-async function doChat(query) {
+async function doChat(query, images = []) {
   isStreaming = true;
   document.getElementById('sendBtn').disabled = true;
   const welcome = document.getElementById('welcome');
   if (welcome) welcome.remove();
 
-  addUserMessage(query);
+  addUserMessage(query, images);
   const mid = ++msgCounter;
-  const { stepsEl, thinkingEl, bubbleEl, sourcesEl } = createAssistantMessage(mid);
-  const stepEls = {};
-
-  Object.entries(STEP_META).forEach(([k, v]) => {
-    const el = document.createElement('div');
-    el.className = 'step-item';
-    el.innerHTML = `<div class="step-dot">${v.icon}</div><div class="step-label">${v.label}</div><div class="step-badge">WAIT</div>`;
-    stepsEl.appendChild(el);
-    stepEls[k] = el;
-  });
+  const hasImages = images.length > 0;
+  const { stepsEl, bubbleEl, sourcesEl, editDocEl } = createAssistantMessage(mid, hasImages);
+  const stepEls = {};  // 动态填充
 
   let fullText = '';
   const cursor = document.createElement('span');
   cursor.className = 'cursor';
 
+  // 动态添加步骤节点
+  function ensureStep(node) {
+    if (stepEls[node]) return;
+    const meta = ALL_STEP_META[node] || { icon: '◆', label: node.toUpperCase() };
+    const el = document.createElement('div');
+    el.className = 'step-item';
+    el.innerHTML = `<div class="step-dot">${meta.icon}</div><div class="step-label">${meta.label}</div><div class="step-badge">WAIT</div>`;
+    stepsEl.appendChild(el);
+    stepEls[node] = el;
+  }
+
   try {
     const res = await fetch(`${API}/chat`, {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ query, history: conversationHistory })
+      body: JSON.stringify({ query, history: conversationHistory, images, mode: currentMode })
     });
     const reader  = res.body.getReader();
     const decoder = new TextDecoder();
@@ -800,18 +1508,24 @@ async function doChat(query) {
         try { evt = JSON.parse(line.slice(6)); } catch { continue; }
 
         if (evt.type === 'step') {
+          ensureStep(evt.node);
           const el = stepEls[evt.node];
-          if (el) { el.classList.add('active'); el.querySelector('.step-badge').textContent = 'RUN'; }
+          el.classList.add('active');
+          el.querySelector('.step-badge').textContent = 'RUN';
 
         } else if (evt.type === 'step_done') {
+          ensureStep(evt.node);
           const el = stepEls[evt.node];
-          if (el) {
-            el.classList.remove('active'); el.classList.add('done');
-            el.querySelector('.step-badge').textContent = evt.count !== undefined ? `${evt.count} docs` : 'DONE';
-          }
-          // 填充思考内容
+          el.classList.remove('active'); el.classList.add('done');
+          el.querySelector('.step-badge').textContent = evt.count !== undefined ? `${evt.count} docs` : 'DONE';
+
           if (evt.node === 'planner' && evt.content) {
             document.getElementById(`planner-${mid}`).textContent = evt.content;
+            openThinking(mid);
+          }
+          if (evt.node === 'image_analyst' && evt.content) {
+            const imgSec = document.getElementById(`img-analyst-${mid}`);
+            if (imgSec) imgSec.textContent = evt.content;
             openThinking(mid);
           }
           if (evt.node === 'analyst' && evt.content) {
@@ -826,30 +1540,40 @@ async function doChat(query) {
           bubbleEl.appendChild(cursor);
           scrollBottom();
 
+        } else if (evt.type === 'edited_doc') {
+          // 文档生成 / 修改结果
+          cursor.remove();
+          bubbleEl.style.display = 'none';
+          renderEditedDoc(editDocEl, evt.content, evt.source || 'document', evt.label || '');
+          fullText = evt.content;
+          scrollBottom();
+
         } else if (evt.type === 'done') {
           cursor.remove();
-          bubbleEl.innerHTML = renderMarkdown(fullText);
-          const el = stepEls['writer'];
-          if (el) { el.classList.remove('active'); el.classList.add('done'); el.querySelector('.step-badge').textContent = 'DONE'; }
-          // 渲染来源
-          if (evt.sources && evt.sources.length) {
-            sourcesEl.innerHTML =
-              `<div class="source-label">引用来源</div>` +
-              evt.sources.map(s => `<span class="source-pill">${sourceIcon(s)} ${escHtml(s)}</span>`).join('');
+          if (fullText && bubbleEl.style.display !== 'none') {
+            bubbleEl.innerHTML = renderMarkdown(fullText);
+            // 普通回答：显示导出栏
+            renderExportBar(sourcesEl, fullText, (evt.sources && evt.sources[0]) || 'answer');
           }
-          // 保存对话历史
-          conversationHistory.push({role:'user', content: query});
+          if (evt.sources && evt.sources.length && bubbleEl.style.display !== 'none') {
+            sourcesEl.insertAdjacentHTML('afterbegin',
+              `<div class="source-label">引用来源</div>` +
+              evt.sources.map(s => `<span class="source-pill">${sourceIcon(s)} ${escHtml(s)}</span>`).join(''));
+          }
+          conversationHistory.push({role:'user', content: query + (images.length ? ` [附图×${images.length}]` : '')});
           conversationHistory.push({role:'assistant', content: fullText});
           scrollBottom();
 
         } else if (evt.type === 'error') {
           cursor.remove();
+          bubbleEl.style.display = '';
           bubbleEl.innerHTML = `<div class="err-msg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>${escHtml(evt.message)}</div>`;
         }
       }
     }
   } catch(e) {
     cursor.remove();
+    bubbleEl.style.display = '';
     bubbleEl.innerHTML = `<div class="err-msg">连接失败: ${escHtml(e.message)}</div>`;
   }
 
@@ -875,19 +1599,30 @@ function toggleThinking(mid) {
   if (panel) panel.classList.toggle('open');
 }
 
-function addUserMessage(text) {
+function addUserMessage(text, images = []) {
   const msgs = document.getElementById('messages');
   const div = document.createElement('div');
   div.className = 'msg user';
-  div.innerHTML = `<div class="msg-bubble">${escHtml(text)}</div>`;
+  const imgHtml = images.length
+    ? `<div class="user-images">${images.map(d =>
+        `<img class="user-img-thumb" src="${d}" alt="附图" onclick="this.style.maxWidth=this.style.maxWidth?'':'none'">`
+      ).join('')}</div>`
+    : '';
+  div.innerHTML = `<div class="msg-bubble">${imgHtml}${escHtml(text)}</div>`;
   msgs.appendChild(div);
   scrollBottom();
 }
 
-function createAssistantMessage(mid) {
+function createAssistantMessage(mid, hasImages = false) {
   const msgs = document.getElementById('messages');
   const div = document.createElement('div');
   div.className = 'msg assistant';
+  const imgAnalystSection = hasImages ? `
+    <div class="thinking-section">
+      <div class="thinking-section-label">Image Analyst · 图片解析</div>
+      <div class="thinking-section-text" id="img-analyst-${mid}">分析中...</div>
+    </div>` : '';
+  const badgeLabel = hasImages ? 'Planner · ImgAnalyst · Analyst' : 'Planner · Analyst';
   div.innerHTML = `
     <div class="msg-inner">
       <div class="steps"></div>
@@ -896,7 +1631,7 @@ function createAssistantMessage(mid) {
           <div class="thinking-toggle-left">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
             思考过程
-            <span class="thinking-badge">Planner · Analyst</span>
+            <span class="thinking-badge">${badgeLabel}</span>
           </div>
           <svg class="thinking-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -905,6 +1640,7 @@ function createAssistantMessage(mid) {
             <div class="thinking-section-label">Planner · 检索策略</div>
             <div class="thinking-section-text" id="planner-${mid}">等待规划...</div>
           </div>
+          ${imgAnalystSection}
           <div class="thinking-section">
             <div class="thinking-section-label">Analyst · 信息提炼</div>
             <div class="thinking-section-text" id="analyst-${mid}">等待分析...</div>
@@ -912,6 +1648,7 @@ function createAssistantMessage(mid) {
         </div>
       </div>
       <div class="msg-bubble"></div>
+      <div class="edit-doc-slot"></div>
       <div class="sources" id="sources-${mid}"></div>
     </div>
   `;
@@ -922,7 +1659,80 @@ function createAssistantMessage(mid) {
     thinkingEl: div.querySelector('.thinking-panel'),
     bubbleEl:   div.querySelector('.msg-bubble'),
     sourcesEl:  div.querySelector('.sources'),
+    editDocEl:  div.querySelector('.edit-doc-slot'),
   };
+}
+
+// ── 渲染编辑/生成文档面板 ──────────────────────────────────────
+function renderEditedDoc(slot, content, source, label) {
+  const baseName = source.replace(/\.[^.]+$/, '') || 'document';
+  slot.innerHTML = `
+    <div class="edited-doc-panel">
+      <div class="edited-doc-header">
+        <div class="edited-doc-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          ${escHtml(label || source)}
+          <span class="edited-doc-badge">可下载</span>
+        </div>
+        <div class="edited-doc-actions">
+          <button class="export-btn" onclick="exportDoc(this,'${escHtml(baseName)}','md')">⬇ MD</button>
+          <button class="export-btn" onclick="exportDoc(this,'${escHtml(baseName)}','txt')">⬇ TXT</button>
+          <button class="export-btn" onclick="exportDoc(this,'${escHtml(baseName)}','docx')">⬇ DOCX</button>
+        </div>
+      </div>
+      <div class="edited-doc-content" id="edc-content-${Date.now()}">${escHtml(content)}</div>
+    </div>
+  `;
+  // 把 content 存到按钮的 data 上
+  slot.querySelectorAll('.export-btn').forEach(btn => {
+    btn.dataset.content = content;
+  });
+}
+
+// ── 普通回答导出栏 ─────────────────────────────────────────────
+function renderExportBar(sourcesEl, content, baseName) {
+  const bar = document.createElement('div');
+  bar.className = 'export-bar';
+  bar.innerHTML = `<span class="export-label">导出</span>
+    <button class="export-btn">⬇ MD</button>
+    <button class="export-btn">⬇ TXT</button>
+    <button class="export-btn">⬇ DOCX</button>`;
+  const btns = bar.querySelectorAll('.export-btn');
+  const fmts = ['md', 'txt', 'docx'];
+  btns.forEach((btn, i) => {
+    btn.dataset.content = content;
+    btn.onclick = () => exportDoc(btn, baseName, fmts[i]);
+  });
+  sourcesEl.parentNode.insertBefore(bar, sourcesEl);
+}
+
+// ── 下载文件 ───────────────────────────────────────────────────
+async function exportDoc(btn, filename, fmt) {
+  const content = btn.dataset.content
+    || btn.closest('.edited-doc-panel')?.querySelector('[id^="edc-content"]')?.textContent
+    || '';
+  if (!content) return;
+  const orig = btn.textContent;
+  btn.textContent = '...';
+  btn.disabled = true;
+  try {
+    const res = await fetch(`${API}/export`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content, filename, format: fmt }),
+    });
+    if (!res.ok) { alert('导出失败'); return; }
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.download = `${filename}.${fmt}`; a.click();
+    URL.revokeObjectURL(url);
+  } catch(e) {
+    alert('导出失败: ' + e.message);
+  } finally {
+    btn.textContent = orig;
+    btn.disabled = false;
+  }
 }
 
 function scrollBottom() { const m = document.getElementById('messages'); m.scrollTop = m.scrollHeight; }
@@ -1004,7 +1814,13 @@ function toggleVoice() {
   recognition.start();
 }
 
-fetch(`${API}/docs/status`).then(r=>r.json()).then(d=>{ if(d.has_documents) updateDocStatus(true); }).catch(()=>{});
+fetch(`${API}/docs/status`).then(r=>r.json()).then(d=>{
+  if (Array.isArray(d.documents)) {
+    uploadedDocs.splice(0, uploadedDocs.length, ...d.documents.map(normalizeDoc));
+    if (uploadedDocs.length) renderDocList();
+  }
+  if(d.has_documents) updateDocStatus(true);
+}).catch(()=>{});
 </script>
 </body>
 </html>

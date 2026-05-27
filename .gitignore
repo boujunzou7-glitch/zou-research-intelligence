@@ -21,6 +21,11 @@ ENV/
 
 # FAISS index (vector store, auto-rebuilt on upload)
 data/
+data*/
+
+# Local source materials and generated previews
+*.pdf
+页面预览/
 
 # IDE
 .vscode/
@@ -37,4 +42,3 @@ Thumbs.db
 nohup.out
 
 # Preview screenshots folder excluded (images committed directly to docs/)
-
